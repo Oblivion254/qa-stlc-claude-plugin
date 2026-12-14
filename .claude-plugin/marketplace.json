@@ -1,0 +1,20 @@
+{
+  "name": "qa-stlc-marketplace",
+  "owner": {
+    "name": "QA Engineering"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for the Software Testing Life Cycle (STLC).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "qa-stlc",
+      "source": "./plugins/qa-stlc",
+      "description": "End-to-end STLC: fetch Jira stories, design test cases, upload to Zephyr Scale, generate automation, raise a PR and review it.",
+      "version": "1.0.0",
+      "category": "testing",
+      "keywords": ["qa", "stlc", "jira", "zephyr", "test-automation", "code-review"]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "qa-stlc",
+  "version": "1.0.0",
+  "description": "End-to-end Software Testing Life Cycle for testers: fetch Jira stories (with Confluence context), design test cases, upload them to Zephyr Scale, generate test automation, push and raise a PR, and review PRs.",
+  "author": {
+    "name": "QA Engineering"
+  },
+  "license": "MIT",
+  "keywords": ["qa", "stlc", "jira", "confluence", "zephyr", "test-cases", "automation", "pull-request", "code-review"]
+}

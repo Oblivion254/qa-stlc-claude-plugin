@@ -1,0 +1,39 @@
+# qa-stlc project configuration
+# Copy this file to <your-repo>/.stlc/config.yaml and fill it in.
+# Secrets are NEVER stored here: they are read from environment variables.
+
+jira:
+  site: your-company.atlassian.net      # Atlassian Cloud site
+  project_key: PROJ                     # default Jira project
+  acceptance_criteria_field: ""         # e.g. customfield_10045 if AC lives in a custom field; blank = parse description
+
+confluence:
+  # Spaces / pages the test-case skill should search for extra product context
+  spaces: [QA, PRODUCT]
+  pinned_pages: []                      # page IDs or URLs always worth reading (e.g. domain glossary, test strategy)
+
+zephyr:
+  flavor: scale-cloud                   # only Zephyr Scale Cloud is supported by the bundled script
+  region: us                            # us | eu
+  project_key: PROJ                     # Zephyr project key (usually the Jira key)
+  root_folder: "Regression/Stories"     # test cases go to <root_folder>/<STORY-KEY>
+  default_status: Draft
+  token_env: ZEPHYR_API_TOKEN           # env var holding the Zephyr Scale API token
+
+automation:
+  framework: playwright-ts              # playwright-ts | playwright-py | cypress | selenium-java | restassured | pytest-api | other
+  tests_dir: tests/e2e                  # where new specs go
+  page_objects_dir: tests/pages         # existing POM / helpers to reuse
+  run_command: npx playwright test      # used to run the generated tests
+  tag_format: "@{zephyrKey}"            # how specs are tagged so results map back to Zephyr
+
+git:
+  host: github                          # github (GitHub MCP / gh CLI) | other (push only, PR link printed)
+  base_branch: main
+  branch_pattern: "test/{storyKey}-{slug}"
+  commit_prefix: "test({storyKey}):"
+  reviewers: []                         # GitHub usernames to request review from
+  labels: [automation, qa]
+
+review:
+  post_comments: ask                    # ask | never | always-draft  (never posts without confirmation)
