@@ -22,19 +22,21 @@ Skills also trigger from plain language ("fetch PROJ-123 and write test cases").
 ## Install
 
 This repo is a Claude Code **plugin marketplace**: testers add it once, then install the plugin
-from it. Replace `<owner>/<repo>` with where this repo is hosted.
+from it. Repository: https://github.com/Oblivion254/qa-stlc-claude-plugin
 
 ### Option A — each tester, from Claude Code
 
 ```text
-/plugin marketplace add <owner>/<repo>
+/plugin marketplace add Oblivion254/qa-stlc-claude-plugin
 /plugin install qa-stlc@qa-stlc-marketplace
 ```
 
-`<owner>/<repo>` works for GitHub. For GitLab, Bitbucket, Azure DevOps or a self-hosted server use
-the full clone URL, e.g. `/plugin marketplace add https://gitlab.company.com/qa/qa-stlc.git`.
-Private repos work as long as the tester's own `git clone` of the URL works (SSH key or credential
-helper). Pin a release with `#<tag>`, e.g. `<owner>/<repo>#v1.0.0`.
+Pin a release with `#<tag>`, e.g. `Oblivion254/qa-stlc-claude-plugin#v1.0.0`.
+
+If you host your own copy (a fork, or a mirror on GitLab, Bitbucket, Azure DevOps or a self-hosted
+server), use its `owner/repo` on GitHub or its full clone URL elsewhere, e.g.
+`/plugin marketplace add https://gitlab.company.com/qa/qa-stlc-claude-plugin.git`. Private repos work
+as long as the tester's own `git clone` of the URL works (SSH key or credential helper).
 
 Restart Claude Code (or run `/plugin` to check) — the seven `/qa-stlc:*` commands appear.
 
@@ -47,7 +49,7 @@ and trusts the folder is prompted to install the plugin — no manual steps:
 {
   "extraKnownMarketplaces": {
     "qa-stlc-marketplace": {
-      "source": { "source": "github", "repo": "<owner>/<repo>" }
+      "source": { "source": "github", "repo": "Oblivion254/qa-stlc-claude-plugin" }
     }
   },
   "enabledPlugins": { "qa-stlc@qa-stlc-marketplace": true }
